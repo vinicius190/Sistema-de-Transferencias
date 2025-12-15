@@ -1,66 +1,179 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💸 Transferências Light
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+O **Transferências Light** é uma aplicação web desenvolvida em **Laravel**, focada em operações simples e seguras de **gestão de saldo e transferência de valores entre usuários**. O projeto foi pensado para ser leve e didático.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📌 Visão Geral
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+O sistema permite que usuários realizem cadastro, autenticação e operações financeiras básicas dentro da aplicação, tudo de forma intuitiva e centralizada em uma tela principal (Home).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Funcionalidades principais:
 
-## Learning Laravel
+* Cadastro de usuários
+* Login e logout
+* Visualização de saldo da conta logada
+* Adição de saldo à conta
+* Pesquisa de usuários
+* Transferência de valores entre usuários
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🧩 Arquitetura e Conceitos
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+O projeto segue boas práticas do ecossistema Laravel:
 
-## Laravel Sponsors
+* Arquitetura **MVC**
+* Componentização com **Livewire**
+* Validações no backend
+* Interface simples e objetiva
+* Disparo de email
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## 🛠️ Tecnologias Utilizadas
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+* **PHP** >= 8.1
+* **Laravel** 10.x / 11.x
+* **MySQL** (InnoDB)
+* **Blade** (Template Engine)
+* **Livewire**
+* **Bootstrap 5.3**
+* **Jquery 3.7**
+* **Composer**
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 📂 Estrutura do Projeto
 
-## Code of Conduct
+```
+app/
+ ├── Livewire/
+ │   ├── AdicionarSaldo.php
+ │   └── TransferirSaldo.php
+ ├── Mail/
+ │   └── EmailTransferencia.php
+ ├── Models/
+ │   └── User.php
+ ├── Http/
+ │   └── Controllers/
+ │       └── UserController.php
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+database/
+ ├── migrations/
+ │   └── create_users_table.php
 
-## Security Vulnerabilities
+resources/
+ ├── views/
+ │   ├── components/
+ │   │   └── layout.blade.php
+ │   ├── livewire/
+ │   │   ├── adicionar-saldo.blade.php
+ │   │   └── transferir-saldo.blade.php
+ │   ├── mail/
+ │   │   └── transferencia.blade.php
+ │   ├── form-user.blade.php
+ │   ├── home.blade.php
+ │   └── login.blade.php
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+routes/
+ └── web.php
+```
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🔐 Autenticação
+
+O sistema conta com autenticação de usuários, garantindo que apenas usuários logados possam acessar a tela principal e realizar operações financeiras.
+
+* Login
+* Cadastro
+* Logout
+* Proteção de rotas com middleware `auth`
+
+---
+
+## 🏠 Tela Home
+
+A tela principal do sistema exibe:
+
+* Saldo atual do usuário logado
+* Dois componentes **Livewire** principais:
+
+### ➕ Adicionar Saldo
+
+Componente responsável por:
+
+* Inserir valores na conta do usuário logado
+* Validar o valor informado
+* Atualizar o saldo em tempo real
+
+### 🔁 Transferir Saldo
+
+Componente responsável por:
+
+* Pesquisar usuários pelo nome
+* Selecionar o usuário de destino
+* Informar o valor da transferência
+* Validar saldo disponível
+* Realizar a transferência de forma segura
+
+---
+
+## ⚙️ Requisitos
+
+Antes de iniciar o projeto, certifique-se de ter instalado:
+
+* PHP >= 8.1
+* Composer
+* MySQL
+
+---
+
+## 🚀 Instalação
+
+### 1️⃣ Clonar o repositório
+
+```bash
+git clone https://github.com/vinicius190/Sistema-de-Transferencias.git
+cd transferencias-light
+```
+
+### 2️⃣ Instalar dependências
+
+```bash
+composer install
+```
+
+### 3️⃣ Criar e configurar o ambiente
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Configure corretamente as variáveis de banco de dados no arquivo `.env`.
+
+### 4️⃣ Rodar migrations
+
+```bash
+php artisan migrate
+```
+
+### 5️⃣ Iniciar o servidor
+
+```bash
+php artisan serve
+```
+
+A aplicação estará disponível em:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## 👤 Autor
+
+Desenvolvido por **Vinicius Nogueira de Lima**
